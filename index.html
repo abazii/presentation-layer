@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Kelompok 6 - OSI Layer 6</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(0deg) scale(1); }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: rotate(90deg) scale(1.2); }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(180deg) scale(1); }
+        }
+        
+        .morph-bg {
+            animation: morph 15s infinite linear;
+        }
+
+        .slide {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+        
+        .glass-card:hover {
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.1);
+        }
+
+        .profile-img {
+            transition: all 0.5s ease;
+            filter: grayscale(40%);
+        }
+        .profile-img:hover {
+            filter: grayscale(0%);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-white overflow-hidden font-sans">
+
+    <!-- Morphing Background Elements -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-600/20 blur-[100px] morph-bg"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-purple-600/20 blur-[100px] morph-bg" style="animation-delay: -5s;"></div>
+        <div class="absolute top-[20%] right-[10%] w-[30%] h-[30%] bg-indigo-600/10 blur-[80px] morph-bg" style="animation-delay: -10s;"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full h-screen flex flex-col items-center justify-center p-4 md:p-8">
+        
+        <!-- Slide 1: Cover -->
+        <section id="slide-1" class="slide active w-full max-w-5xl flex-col items-center text-center space-y-6">
+            <div class="px-6 py-2 bg-blue-500/20 text-blue-400 rounded-full text-sm font-bold tracking-widest uppercase border border-blue-500/30">KELOMPOK 6</div>
+            <h1 class="text-6xl md:text-8xl font-black tracking-tighter bg-gradient-to-b from-white to-slate-500 bg-clip-text text-transparent">Presentation Layer</h1>
+            <p class="text-xl md:text-2xl text-slate-400 italic font-light">"Sang Penerjemah Data dalam Jaringan Komputer"</p>
+            <div class="h-1 w-32 bg-gradient-to-r from-transparent via-blue-500 to-transparent rounded-full"></div>
+            <button onclick="nextSlide()" class="mt-12 px-10 py-4 bg-blue-600 hover:bg-blue-500 rounded-full font-bold transition-all transform hover:scale-110 shadow-2xl shadow-blue-900/40">
+                Mulai Presentasi <i class="fas fa-play ml-2 text-xs"></i>
+            </button>
+        </section>
+
+        <!-- Slide 2: Team Introduction (UPDATED UNIVERSITY NAME) -->
+        <section id="slide-2" class="slide w-full max-w-6xl flex-col space-y-10">
+            <div class="text-center space-y-2">
+                <h2 class="text-4xl font-bold">Anggota Kelompok 6</h2>
+                <p class="text-slate-400">Informatika - Universitas Pembangunan "Veteran" Yogyakarta</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="glass-card p-4 rounded-3xl text-center space-y-3">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Azzam1" class="w-24 h-24 mx-auto rounded-2xl bg-white/10 profile-img">
+                    <div><h3 class="font-bold text-sm">Azzam Farrosyaffa</h3><p class="text-[10px] text-blue-400">123250096</p></div>
+                </div>
+                <div class="glass-card p-4 rounded-3xl text-center space-y-3">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Azzam2" class="w-24 h-24 mx-auto rounded-2xl bg-white/10 profile-img">
+                    <div><h3 class="font-bold text-sm">Azzam Husni Fauzan</h3><p class="text-[10px] text-blue-400">123250104</p></div>
+                </div>
+                <div class="glass-card p-4 rounded-3xl text-center space-y-3">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Olivia" class="w-24 h-24 mx-auto rounded-2xl bg-white/10 profile-img">
+                    <div><h3 class="font-bold text-sm">Olivia Putri Azzahra</h3><p class="text-[10px] text-blue-400">123250107</p></div>
+                </div>
+                <div class="glass-card p-4 rounded-3xl text-center space-y-3">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Nida" class="w-24 h-24 mx-auto rounded-2xl bg-white/10 profile-img">
+                    <div><h3 class="font-bold text-sm">Nida Huwaida</h3><p class="text-[10px] text-blue-400">123250114</p></div>
+                </div>
+                <div class="glass-card p-4 rounded-3xl text-center space-y-3">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Dzaki" class="w-24 h-24 mx-auto rounded-2xl bg-white/10 profile-img">
+                    <div><h3 class="font-bold text-sm">M. Dzaki Nurfadhil</h3><p class="text-[10px] text-blue-400">123250132</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Pengertian & Posisi -->
+        <section id="slide-3" class="slide w-full max-w-4xl flex-col space-y-6">
+            <h2 class="text-3xl font-bold text-blue-400">Apa Itu Presentation Layer?</h2>
+            <div class="glass-card p-8 rounded-3xl space-y-6 text-left">
+                <p class="text-xl leading-relaxed">
+                    Layer ini adalah <span class="text-white font-bold underline decoration-blue-500">penerjemah utama</span> dalam jaringan. Fokus utamanya adalah pada <span class="text-white font-bold italic">Syntax</span> (struktur format data) dan <span class="text-white font-bold italic">Semantics</span> (makna data).
+                </p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-blue-500/10 p-6 rounded-2xl border border-blue-500/20">
+                        <h3 class="font-bold text-blue-300 mb-2 italic">Syntax Jaringan</h3>
+                        <p class="text-sm text-slate-300">Mengelola bagaimana data dikemas agar format abstrak dapat diterjemahkan ke format lokal sistem operasional.</p>
+                    </div>
+                    <div class="bg-purple-500/10 p-6 rounded-2xl border border-purple-500/20">
+                        <h3 class="font-bold text-purple-300 mb-2 italic">Semantics Jaringan</h3>
+                        <p class="text-sm text-slate-300">Menjamin makna data tetap konsisten. Jika pengirim mengirim "A", penerima harus menerima "A".</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Translasi Data -->
+        <section id="slide-4" class="slide w-full max-w-5xl flex-col space-y-4">
+            <h2 class="text-3xl font-bold text-purple-400 text-center">Translasi Data</h2>
+            
+            <!-- Definisi -->
+            <div class="glass-card p-6 rounded-3xl">
+                <p class="text-lg text-center font-medium">
+                    "Sistem mengubah format data agar bisa dipahami oleh sistem lain yang berbeda."
+                </p>
+            </div>
+
+            <!-- Proses -->
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="glass-card p-5 rounded-3xl border-l-4 border-l-blue-500">
+                    <div class="w-10 h-10 bg-blue-500/20 rounded-full flex items-center justify-center mb-3 text-blue-400">
+                        <i class="fas fa-font"></i>
+                    </div>
+                    <h3 class="font-bold text-blue-300 text-sm mb-1">Encoding Karakter</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Mengubah format teks, misalnya dari sistem ASCII ke standar Unicode.</p>
+                </div>
+                <div class="glass-card p-5 rounded-3xl border-l-4 border-l-purple-500">
+                    <div class="w-10 h-10 bg-purple-500/20 rounded-full flex items-center justify-center mb-3 text-purple-400">
+                        <i class="fas fa-file-video"></i>
+                    </div>
+                    <h3 class="font-bold text-purple-300 text-sm mb-1">Format File</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Menyesuaikan ekstensi dan format file seperti gambar (JPEG/PNG) atau video (MP4).</p>
+                </div>
+                <div class="glass-card p-5 rounded-3xl border-l-4 border-l-indigo-500">
+                    <div class="w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center mb-3 text-indigo-400">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3 class="font-bold text-indigo-300 text-sm mb-1">Struktur Data</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Menyesuaikan susunan data agar seragam saat diproses oleh aplikasi tujuan.</p>
+                </div>
+            </div>
+
+            <!-- Contoh Kasus Visual -->
+            <div class="glass-card p-6 rounded-3xl mt-2">
+                <h4 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4 text-center">Contoh Kasus: Komunikasi Antar Sistem</h4>
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4 px-4">
+                    <div class="text-center p-4 bg-white/5 rounded-2xl w-full md:w-1/3">
+                        <i class="fas fa-desktop text-2xl mb-2 text-blue-400"></i>
+                        <p class="font-bold text-sm">Komputer A</p>
+                        <span class="text-[10px] px-2 py-1 bg-blue-500/20 rounded text-blue-300">Sistem ASCII</span>
+                    </div>
+                    
+                    <div class="flex flex-col items-center">
+                        <div class="flex items-center space-x-2">
+                            <div class="h-0.5 w-8 bg-gradient-to-r from-blue-500 to-purple-500"></div>
+                            <div class="px-4 py-2 bg-purple-600 rounded-full text-[10px] font-bold animate-pulse">LAYER 6 (TRANSLATOR)</div>
+                            <div class="h-0.5 w-8 bg-gradient-to-r from-purple-500 to-indigo-500"></div>
+                        </div>
+                        <p class="text-[10px] mt-2 text-slate-500">Menerjemahkan Data...</p>
+                    </div>
+
+                    <div class="text-center p-4 bg-white/5 rounded-2xl w-full md:w-1/3">
+                        <i class="fas fa-laptop text-2xl mb-2 text-indigo-400"></i>
+                        <p class="font-bold text-sm">Komputer B</p>
+                        <span class="text-[10px] px-2 py-1 bg-indigo-500/20 rounded text-indigo-300">Sistem Unicode</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Enkripsi & Keamanan -->
+        <section id="slide-5" class="slide w-full max-w-4xl flex-col space-y-6">
+            <h2 class="text-3xl font-bold text-red-400">Keamanan & Enkripsi</h2>
+            <div class="glass-card p-8 rounded-3xl space-y-6 text-left">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <div class="flex-1 space-y-4">
+                        <p class="text-lg font-medium">Layer 6 mengamankan data melalui proses kriptografi sebelum transmisi.</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start space-x-2"><i class="fas fa-lock text-red-500 mt-1"></i><span><strong class="text-red-300">Enkripsi:</strong> Mengubah data menjadi ciphertext yang tidak terbaca.</span></li>
+                            <li class="flex items-start space-x-2"><i class="fas fa-key text-green-500 mt-1"></i><span><strong class="text-green-300">Dekripsi:</strong> Mengembalikan kode rahasia menjadi data asli.</span></li>
+                        </ul>
+                    </div>
+                    <div class="w-full md:w-1/3 p-6 bg-red-500/10 rounded-3xl border border-red-500/20 text-center">
+                        <i class="fas fa-shield-alt text-6xl text-red-500/50 mb-2"></i>
+                        <div class="text-xs font-bold text-red-400 uppercase tracking-widest">TLS / SSL Standard</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Kompresi Data -->
+        <section id="slide-6" class="slide w-full max-w-4xl flex-col space-y-6">
+            <h2 class="text-3xl font-bold text-orange-400">Optimasi Melalui Kompresi</h2>
+            <div class="glass-card p-8 rounded-3xl space-y-8 text-left">
+                <div class="space-y-6">
+                    <p class="text-lg">Kompresi bertujuan untuk mengurangi jumlah bit guna meningkatkan efisiensi bandwidth.</p>
+                    <div class="space-y-4">
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs text-slate-400 uppercase"><span>Data Mentah</span><span>100% (100MB)</span></div>
+                            <div class="h-3 w-full bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-slate-600 w-full"></div></div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs text-orange-400 font-bold uppercase"><span>Setelah Kompresi Layer 6</span><span>40% (40MB)</span></div>
+                            <div class="h-3 w-full bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-orange-500 w-[40%] shadow-[0_0_10px_rgba(249,115,22,0.5)]"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Analogi -->
+        <section id="slide-7" class="slide w-full max-w-4xl flex-col space-y-6">
+            <h2 class="text-3xl font-bold text-emerald-400">Analogi & Contoh Kehidupan Sehari-hari</h2>
+            <div class="glass-card p-8 rounded-3xl space-y-6 text-left">
+                <p class="text-lg">Agar lebih mudah dipahami, layer presentasi bisa dianalogikan sebagai <span class="text-emerald-400 font-bold">penerjemah bahasa</span>:</p>
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-4 bg-emerald-500/10 p-4 rounded-xl border border-emerald-500/20">
+                        <i class="fas fa-user text-emerald-400"></i>
+                        <p>Pengirim berbicara bahasa Jepang</p>
+                    </div>
+                    <div class="flex items-center space-x-4 bg-emerald-500/10 p-4 rounded-xl border border-emerald-500/20">
+                        <i class="fas fa-language text-emerald-400"></i>
+                        <p>Penerjemah mengubah ke bahasa Inggris</p>
+                    </div>
+                    <div class="flex items-center space-x-4 bg-emerald-500/10 p-4 rounded-xl border border-emerald-500/20">
+                        <i class="fas fa-check text-emerald-400"></i>
+                        <p>Penerima memahami isi pesan</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Contoh Nyata -->
+        <section id="slide-8" class="slide w-full max-w-4xl flex-col space-y-6">
+            <h2 class="text-3xl font-bold text-blue-300">Contoh Nyata</h2>
+            <div class="glass-card p-8 rounded-3xl space-y-6 text-left">
+                <ul class="space-y-5">
+                    <li class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-blue-500/20 rounded-full flex items-center justify-center text-blue-400"><i class="fas fa-globe"></i></div>
+                        <span>Membuka website dengan berbagai format</span>
+                    </li>
+                    <li class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-blue-500/20 rounded-full flex items-center justify-center text-blue-400"><i class="fas fa-mobile-alt"></i></div>
+                        <span>Mengirim gambar dari HP ke laptop</span>
+                    </li>
+                    <li class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-blue-500/20 rounded-full flex items-center justify-center text-blue-400"><i class="fas fa-video"></i></div>
+                        <span>Streaming video dengan kualitas berbeda</span>
+                    </li>
+                </ul>
+                <div class="mt-8 p-5 bg-slate-900/50 border-t-2 border-blue-500/30 rounded-b-xl italic text-slate-300">
+                    "Layer presentasi memastikan semua perangkat “berbicara dalam bahasa yang sama”, walaupun sebenarnya berbeda sistem."
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 9: Kesimpulan -->
+        <section id="slide-9" class="slide w-full max-w-4xl flex-col space-y-6">
+            <h2 class="text-3xl font-bold text-indigo-400">Kesimpulan</h2>
+            <div class="glass-card p-8 rounded-3xl space-y-6 text-left">
+                <p class="text-lg">Layer presentasi adalah lapisan yang sangat penting karena:</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                    <div class="bg-indigo-500/10 p-5 rounded-2xl border border-indigo-500/20">Mengatur format data</div>
+                    <div class="bg-indigo-500/10 p-5 rounded-2xl border border-indigo-500/20">Menjaga keamanan</div>
+                    <div class="bg-indigo-500/10 p-5 rounded-2xl border border-indigo-500/20">Meningkatkan efisiensi</div>
+                </div>
+                <p class="mt-6 text-center text-slate-400 italic bg-slate-900 p-4 rounded-xl">
+                    Tanpa layer ini, komunikasi antar sistem bisa gagal atau tidak berjalan dengan baik.
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 10: Terima Kasih -->
+        <section id="slide-10" class="slide w-full max-w-4xl flex-col items-center justify-center text-center space-y-8">
+            <h2 class="text-7xl font-black bg-gradient-to-r from-blue-400 via-purple-400 to-indigo-400 bg-clip-text text-transparent">Terima Kasih</h2>
+            <div class="flex space-x-4">
+                <div class="w-3 h-3 bg-blue-500 rounded-full animate-bounce"></div>
+                <div class="w-3 h-3 bg-purple-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                <div class="w-3 h-3 bg-indigo-500 rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+            </div>
+            <div class="glass-card p-6 rounded-2xl">
+                <p class="text-slate-400">Presentasi Kelompok 6 - OSI Layer 6</p>
+            </div>
+            <button onclick="goToSlide(1)" class="px-8 py-3 border border-white/20 rounded-full text-xs hover:bg-white/10 transition-all uppercase tracking-widest font-bold">Kembali ke Awal</button>
+        </section>
+
+    </main>
+
+    <!-- Navigation Controls -->
+    <div class="fixed bottom-8 left-0 right-0 z-50 flex justify-center items-center space-x-6">
+        <button onclick="prevSlide()" id="prevBtn" class="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:bg-blue-500/20 transition-all"><i class="fas fa-chevron-left"></i></button>
+        <div id="progressDots" class="flex space-x-3 items-center"></div>
+        <button onclick="nextSlide()" id="nextBtn" class="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:bg-blue-500/20 transition-all"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <script>
+        let currentSlideIndex = 1;
+        const totalSlides = 10;
+
+        function initProgress() {
+            const container = document.getElementById('progressDots');
+            container.innerHTML = '';
+            for (let i = 1; i <= totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.id = `dot-${i}`;
+                dot.className = `h-2 rounded-full transition-all duration-300 cursor-pointer ${i === 1 ? 'bg-blue-500 w-8' : 'bg-white/20 w-3 hover:bg-white/40'}`;
+                dot.onclick = () => goToSlide(i);
+                container.appendChild(dot);
+            }
+        }
+
+        function updateUI() {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            setTimeout(() => {
+                const active = document.getElementById(`slide-${currentSlideIndex}`);
+                if (active) active.classList.add('active');
+            }, 50);
+
+            for (let i = 1; i <= totalSlides; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                if (dot) dot.className = `h-2 rounded-full transition-all duration-300 cursor-pointer ${i === currentSlideIndex ? 'bg-blue-500 w-8 shadow-[0_0_10px_rgba(59,130,246,0.6)]' : 'bg-white/20 w-3 hover:bg-white/40'}`;
+            }
+
+            document.getElementById('prevBtn').style.opacity = currentSlideIndex === 1 ? '0.2' : '1';
+            document.getElementById('nextBtn').style.opacity = currentSlideIndex === totalSlides ? '0.2' : '1';
+        }
+
+        function nextSlide() { if (currentSlideIndex < totalSlides) { currentSlideIndex++; updateUI(); } }
+        function prevSlide() { if (currentSlideIndex > 1) { currentSlideIndex--; updateUI(); } }
+        function goToSlide(index) { currentSlideIndex = index; updateUI(); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        window.onload = () => { initProgress(); updateUI(); };
+    </script>
+</body>
+</html>
